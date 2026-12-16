@@ -78,3 +78,41 @@ table.program tr td ul li { padding-top: .125em; padding-bottom: .125em; }
   .presentation-item { flex-direction: column; align-items: flex-start; }
   .pdf-preview-frame { height: 420px; }
 }
+
+/* ===== Responsive ===== */
+img { max-width: 100%; }
+h1, h3, p, li, .talk-title, .presentation-title, td { overflow-wrap: break-word; word-wrap: break-word; }
+
+/* Navbar: keep the long brand on one line instead of overflowing the fixed bar */
+.navbar-brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 70px); }
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar-brand { max-width: 320px; font-size: 16px; }
+}
+@media (min-width: 992px) {
+  .navbar-brand { max-width: none; }
+}
+
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+  h1 { font-size: 26px; }
+  h3 { font-size: 20px; }
+  .navbar-brand { font-size: 14px; }
+  .jumbotron .container { padding-left: 0; padding-right: 0; }
+  .banner-wrap .carousel-control { width: 15%; }
+
+  /* Key/value tables (organization, dates): stack the two columns */
+  table:not(.sponsors) tr td { display: block; min-width: 0; padding-right: 0; border-top: 0; }
+  table:not(.sponsors) tr td:first-child { padding-bottom: 0; font-weight: bold; }
+  table:not(.sponsors) tr { display: block; margin-bottom: .8em; }
+  .panel > .table tr { margin-bottom: 0; }
+
+  /* Sponsors: wrap into a 2-column grid */
+  .sponsors, .sponsors tbody { display: block; width: 100%; }
+  .sponsors tr { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 0; }
+  .sponsors td { display: block; flex: 0 0 50%; padding: 10px; min-width: 0; }
+  .sponsors img { max-height: 60px; max-width: 100%; }
+
+  .presentation-actions, .talk-slides { width: 100%; }
+  .talk-title { font-size: 16px; }
+  .schedule .time { white-space: normal; }
+}
