@@ -32,8 +32,8 @@ table.program tr td ul li { padding-top: .125em; padding-bottom: .125em; }
 .schedule .time { flex: 0 0 130px; font-weight: bold; color: #337ab7; white-space: nowrap; }
 .schedule .info { flex: 1; min-width: 0; }
 .schedule .title { font-size: 17px; }
-.schedule .meta { color: #555; margin-top: 2px; }
-.schedule .room { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 10px;
+.schedule .meta { color: #555; margin-top: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.schedule .room { display: inline-block; padding: 1px 8px; border-radius: 10px;
                   background: #eef4fa; color: #337ab7; font-size: 13px; }
 .schedule .pause { color: #777; }
 .schedule .pause .title { font-size: 15px; font-style: italic; }
@@ -56,3 +56,25 @@ table.program tr td ul li { padding-top: .125em; padding-bottom: .125em; }
               margin: 6px 0 4px; }
 .talk-title + small, .talk-title + em { color: #555; }
 .talk-subtitle { display: inline-block; margin-bottom: 6px; color: #555; font-style: italic; }
+
+/* ===== Presentations ===== */
+.panel > .list-group.presentation-list { margin-bottom: 0; }
+.presentation-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.presentation-info { flex: 1; min-width: 0; }
+.presentation-title { font-size: 16px; }
+.presentation-meta { color: #555; font-size: 14px; margin-top: 3px;
+                     display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.presentation-actions,
+.talk-slides { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+.talk-slides { margin-top: 10px; }
+.file-badge { display: inline-block; padding: 1px 8px; border-radius: 10px;
+              background: #f2f4f7; color: #555; font-size: 13px; }
+.preview-box { margin-top: 10px; }
+.pdf-preview-frame { width: 100%; height: 620px; border: 1px solid #ddd; border-radius: 4px;
+                     background: #fff; display: block; }
+.preview-fallback { margin: 8px 0 0; }
+
+@media (max-width: 767px) {
+  .presentation-item { flex-direction: column; align-items: flex-start; }
+  .pdf-preview-frame { height: 420px; }
+}
